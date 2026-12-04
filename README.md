@@ -39,7 +39,7 @@ sudo liora-secureboot install
 
 On the next boot MokManager asks to enroll the `liora` certificate: choose *Enroll MOK*, *Continue*, *Yes*, and type the password `liora`. Then turn on Secure Boot in the firmware settings. `liora-secureboot status` shows what is in place.
 
-When GRUB starts under Secure Boot the kernel also gets `lockdown=integrity`, kexec is disabled, and the BPF LSM is active (Arch's default), the requirements of Easy Anti-Cheat for Linux v2.
+When GRUB starts under Secure Boot the kernel command line also gets what Easy Anti-Cheat for Linux v2 checks: `lockdown=integrity lsm=landlock,lockdown,yama,integrity,bpf iommu.passthrough=0 intel_iommu=on module.sig_enforce=1 sysctl.kernel.kexec_load_disabled=1`. Fortnite refuses to start when kexec is only disabled after boot, so it has to be on the command line.
 
 ## Licenses
 
